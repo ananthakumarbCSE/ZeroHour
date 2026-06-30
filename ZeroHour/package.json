@@ -1,0 +1,15 @@
+{
+  "name": "zerohour",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=frontend && npm run build --workspace=backend",
+    "start": "npm run start --workspace=backend",
+    "dev": "npm run dev --workspace=backend"
+  },
+  "packageManager": "npm@10.9.0"
+}

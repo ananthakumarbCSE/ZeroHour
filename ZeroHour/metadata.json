@@ -1,0 +1,1 @@
+{"name":"ZeroHour","description":"ZeroHour is an autonomous AI productivity co-pilot that captures tasks, auto-prioritizes, structures recovery plans, and monitors deadlines in real-time.","requestFramePermissions":["microphone"],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}

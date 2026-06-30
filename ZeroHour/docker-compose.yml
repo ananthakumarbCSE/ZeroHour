@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: zerohour-db
+    restart: always
+    environment:
+      POSTGRES_USER: zerohour_user
+      POSTGRES_PASSWORD: zerohour_pass
+      POSTGRES_DB: zerohour
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zerohour_user -d zerohour"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zerohour-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://zerohour_user:zerohour_pass@db:5432/zerohour
+      JWT_SECRET: zerohour-secure-token-authorization-secret-key-92813
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
